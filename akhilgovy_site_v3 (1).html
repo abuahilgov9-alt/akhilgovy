@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ахильговы — история ингушского рода</title>
+<meta name="description" content="Сайт об ингушской фамилии Ахильговых: тайп Обанхой, родовое село Эбан, легенда о Циске, известные носители фамилии.">
+<style>
+  :root{
+    --bg:#0f1410;
+    --panel:#161d16;
+    --panel2:#1c241c;
+    --stone:#8d8378;
+    --sand:#cfc4b0;
+    --gold:#c9a227;
+    --gold2:#e3c56b;
+    --text:#e8e4da;
+    --muted:#a8a294;
+    --line:rgba(201,162,39,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  h1,h2,h3{font-family:Georgia,serif;letter-spacing:.02em}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,20,16,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold2)}
+  .brand svg{width:30px;height:30px}
+  .brand span{font-size:1.05rem;font-weight:bold;letter-spacing:.06em}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:var(--gold2)}
+  @media(max-width:760px){
+    nav ul{display:none}
+    .nav-burger{display:block}
+  }
+  .nav-burger{display:none;background:none;border:1px solid var(--line);color:var(--gold2);padding:6px 10px;font-size:1rem;cursor:pointer;border-radius:4px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(15,20,16,.55) 0%, rgba(15,20,16,.85) 70%, var(--bg) 100%),
+      linear-gradient(160deg,#1a2318 0%, #0f1410 60%, #131a13 100%);
+  }
+  /* декоративные "башни" на фоне */
+  .towers{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:min(900px,100%);opacity:.5;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;padding:80px 20px}
+  .hero .eyebrow{
+    color:var(--gold);font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,8vw,5rem);
+    color:#f4efe2;
+    text-shadow:0 4px 30px rgba(0,0,0,.6);
+  }
+  .hero .ing{color:var(--gold2);font-style:italic;margin-top:10px;font-size:clamp(1rem,3vw,1.4rem)}
+  .hero p.lead{
+    max-width:640px;margin:26px auto 0;color:var(--sand);font-size:1.1rem;
+  }
+  .hero-actions{margin-top:38px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:4px;text-decoration:none;
+    font-family:Georgia,serif;font-size:1rem;transition:.25s;
+  }
+  .btn-gold{background:linear-gradient(135deg,#c9a227,#a5821c);color:#12100a;font-weight:bold}
+  .btn-gold:hover{filter:brightness(1.12)}
+  .btn-ghost{border:1px solid var(--line);color:var(--gold2)}
+  .btn-ghost:hover{background:rgba(201,162,39,.1)}
+
+  /* ---------- sections ---------- */
+  section{padding:90px 0}
+  section.alt{background:var(--panel)}
+  .sec-eyebrow{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;text-align:center}
+  .sec-title{
+    text-align:center;font-size:clamp(1.7rem,4.5vw,2.6rem);color:#f2ecdd;margin:12px 0 8px;
+  }
+  .sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 50px;font-size:1.02rem}
+  .divider{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 50px}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{
+    background:var(--panel2);border:1px solid rgba(201,162,39,.18);
+    border-radius:8px;padding:30px 26px;transition:transform .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .card .icon{font-size:1.8rem;margin-bottom:14px;display:block}
+  .card h3{color:var(--gold2);margin-bottom:10px;font-size:1.15rem}
+  .card p{color:var(--sand);font-size:.98rem}
+
+  /* legend block */
+  .legend{
+    background:linear-gradient(135deg,#1a2018,#141a13);
+    border:1px solid var(--line);border-radius:10px;
+    padding:50px clamp(24px,6vw,70px);position:relative;
+  }
+  .legend::before{
+    content:"❝";position:absolute;top:10px;left:22px;font-size:4rem;color:rgba(201,162,39,.25);line-height:1;
+  }
+  .legend p{color:var(--sand);font-size:1.08rem;margin-bottom:1em}
+  .legend p:last-child{margin-bottom:0}
+  .legend strong{color:var(--gold2)}
+
+  /* timeline */
+  .timeline{position:relative;max-width:760px;margin:0 auto;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),transparent)}
+  .tl-item{position:relative;margin-bottom:34px}
+  .tl-item::before{
+    content:"";position:absolute;left:-33px;top:8px;width:12px;height:12px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18);
+  }
+  .tl-item .year{color:var(--gold2);font-weight:bold;font-size:1.05rem}
+  .tl-item h3{color:#f2ecdd;margin:4px 0 6px;font-size:1.1rem}
+  .tl-item p{color:var(--muted);font-size:.98rem}
+
+  /* people */
+  .person{
+    display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;
+    background:var(--panel2);border:1px solid rgba(201,162,39,.18);border-radius:8px;
+    padding:26px;margin-bottom:18px;transition:border-color .25s;
+  }
+  .person:hover{border-color:var(--gold)}
+  .person .ava{
+    width:64px;height:64px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#2a3327,#1a2018);
+    border:1px solid var(--line);color:var(--gold2);font-size:1.5rem;font-weight:bold;
+  }
+  .person h3{color:var(--gold2);font-size:1.12rem;margin-bottom:4px}
+  .person .role{color:var(--muted);font-size:.9rem;font-style:italic;margin-bottom:8px}
+  .person p{color:var(--sand);font-size:.97rem}
+
+  /* quote */
+  blockquote.big{
+    max-width:760px;margin:0 auto;text-align:center;
+    font-size:clamp(1.2rem,3.4vw,1.7rem);color:#f2ecdd;font-style:italic;line-height:1.6;
+  }
+  blockquote.big footer{margin-top:16px;color:var(--gold);font-size:.95rem;font-style:normal;letter-spacing:.1em}
+
+  /* facts strip */
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;text-align:center}
+  .fact .num{font-size:2.4rem;color:var(--gold2);font-weight:bold}
+  .fact .lbl{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:50px 20px 40px;text-align:center;color:var(--muted);font-size:.92rem}
+  footer .ing{color:var(--gold);font-style:italic;margin-top:8px}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+/* Support block */
+.support{background:linear-gradient(160deg,#1b1f2a 0%,#232838 100%);border-top:1px solid rgba(212,175,55,.25);padding:80px 20px;text-align:center}
+.support .container{max-width:800px;margin:0 auto}
+.like-area{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.like-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:2px solid #d4af37;color:#d4af37;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;padding:14px 36px;border-radius:60px;cursor:pointer;transition:all .3s ease;user-select:none}
+.like-btn:hover{background:rgba(212,175,55,.12);transform:scale(1.05)}
+.like-btn.liked{background:#d4af37;color:#141821}
+.like-btn .heart{font-size:1.4em;transition:transform .2s ease}
+.like-btn.pop .heart{transform:scale(1.5)}
+.like-count{font-size:1.1em;letter-spacing:.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="На главную">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2 L28 30 L23 30 L16 12 L9 30 L4 30 Z" fill="#c9a227"/>
+        <rect x="13.4" y="18" width="5.2" height="12" fill="#e3c56b"/>
+      </svg>
+      <span>АХИЛЬГОВЫ</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <ul>
+        <li><a href="#origin">Происхождение</a></li>
+        <li><a href="#legend">Легенда</a></li>
+        <li><a href="#eban">Эбан</a></li>
+        <li><a href="#people">Люди</a></li>
+        <li><a href="#timeline">Хроника</a></li>
+      </ul>
+    </nav>
+    <button class="nav-burger" onclick="document.querySelector('nav ul').style.display=document.querySelector('nav ul').style.display==='flex'?'none':'flex'">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <svg class="towers" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <g fill="#0a0d0a" stroke="rgba(201,162,39,.28)" stroke-width="1.5">
+      <path d="M60 260 L60 120 L90 90 L120 120 L120 260 Z"/>
+      <path d="M180 260 L180 60 L225 15 L270 60 L270 260 Z"/>
+      <path d="M330 260 L330 150 L355 125 L380 150 L380 260 Z"/>
+      <path d="M470 260 L470 30 L515 -20 L560 30 L560 260 Z"/>
+      <path d="M660 260 L660 130 L690 100 L720 130 L720 260 Z"/>
+      <path d="M790 260 L790 170 L815 145 L840 170 L840 260 Z"/>
+    </g>
+    <g fill="rgba(201,162,39,.30)">
+      <rect x="197" y="120" width="16" height="22" rx="8"/>
+      <rect x="197" y="170" width="16" height="22" rx="8"/>
+      <rect x="497" y="110" width="16" height="22" rx="8"/>
+      <rect x="497" y="165" width="16" height="22" rx="8"/>
+      <rect x="497" y="215" width="16" height="22" rx="8"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">Тайп Обанхой · Горийская Ингушетия</div>
+    <h1>Ахильговы</h1>
+    <div class="ing">Ахилганаькъан</div>
+    <p class="lead">Род воинов-стражников и мастеров-оружейников из родового села Эбан на берегу реки Армхи. Одна из четырёх фамилий тайпа Обанхой.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#origin">Узнать историю рода</a>
+      <a class="btn btn-ghost" href="#people">Известные Ахильговы</a>
+    </div>
+  </div>
+</div>
+
+<!-- ORIGIN -->
+<section id="origin">
+  <div class="wrap">
+    <div class="sec-eyebrow">Кто мы</div>
+    <h2 class="sec-title reveal">Происхождение фамилии</h2>
+    <div class="divider"></div>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="icon">⛰️</span>
+        <h3>Тайп Обанхой</h3>
+        <p>Ахильговы (ингуш. Ахилганаькъан) — одна из четырёх фамилий ингушского тайпа Обанхой наряду с Цицкиевыми, Балхаевыми и Джамбулатовыми.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">🏰</span>
+        <h3>Родовое село Эбан</h3>
+        <p>Исторический центр рода — поселение Эбан (Эбн, Обин) в горной Ингушетии, на берегу реки Армхи, с башенными сооружениями, известными с XIX века.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">⚔️</span>
+        <h3>Воины и оружейники</h3>
+        <p>По данным издания «Древности горной Ингушетии», Ахильговы и Цицкиевы из Эбана славились как опытные воины-стражники и умелые мастера по изготовлению защитных доспехов.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">📜</span>
+        <h3>Записано у Чаха Ахриева</h3>
+        <p>Этногенеалогическое сказание об основании аула Оббано (Эбан) и происхождении рода Обанхой сохранилось в этнографическом труде ингушского просветителя Чаха Ахриева «Ингуши».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGEND -->
+<section class="alt" id="legend">
+  <div class="wrap">
+    <div class="sec-eyebrow">Предание</div>
+    <h2 class="sec-title reveal">Легенда о Циске</h2>
+    <div class="divider"></div>
+    <div class="legend reveal">
+      <p>В давние времена аул <strong>Обан</strong> был захвачен и разорён врагами дотла. Из всех жителей в живых остался только один мальчик: его сбросили с высоты берега — но он выжил, <strong>несмотря на полученные девять ран</strong>.</p>
+      <p>Мальчика подняла женщина из соседнего рода, возвращавшаяся с мельницы в аул Харп. Увидев его невероятную живучесть, она дала ему имя <strong>Циск</strong> — «кошка» — и воспитала как собственного сына.</p>
+      <p>Возмужав, Циск вернулся в родной Обан и основал семью. По преданию, записанному Чахом Ахриевым, от Циска пошли четыре сына — родоначальники ветвей рода Обанхой, к которым принадлежат и <strong>Ахильговы</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EBAN -->
+<section id="eban">
+  <div class="wrap">
+    <div class="sec-eyebrow">Малая родина</div>
+    <h2 class="sec-title reveal">Эбан — село и башни</h2>
+    <div class="divider"></div>
+    <p class="sec-sub">Село в Армхинском ущелье Джейрахского района, история которого неразрывно связана с родом Обанхой.</p>
+    <div class="facts">
+      <div class="fact reveal"><div class="num">XV–XVI</div><div class="lbl">века — аул Обан упоминается как опорный пункт в походах алдара Дудара из Кея</div></div>
+      <div class="fact reveal"><div class="num">XIX</div><div class="lbl">век — башни Эбана и его жители привлекают внимание исследователей</div></div>
+      <div class="fact reveal"><div class="num">4</div><div class="lbl">фамилии входят в тайп Обанхой: Цицкиевы, Ахильговы, Балхаевы, Джамбулатовы</div></div>
+      <div class="fact reveal"><div class="num">9</div><div class="lbl">ран получил мальчик Циск — и выжил, дав начало роду</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE -->
+<section class="alt" id="people">
+  <div class="wrap">
+    <div class="sec-eyebrow">Носители фамилии</div>
+    <h2 class="sec-title reveal">Известные Ахильговы</h2>
+    <div class="divider"></div>
+    <div class="person reveal">
+      <div class="ava">М</div>
+      <div>
+        <h3>Микаил Туханович Ахильгов (1958–2003)</h3>
+        <div class="role">Писатель, поэт, журналист</div>
+        <p>Родился в селе Чернореченское Пригородного района. Окончил журналистский факультет МГУ, работал на ингушском телевидении и в журнале «Маьтлоам». Его наставником и близким другом был классик ингушской литературы Идрис Базоркин. Погиб в ДТП 6 августа 2003 года; в том же году указом президента Республики Ингушетия награждён орденом «За заслуги» (посмертно).</p>
+      </div>
+    </div>
+    <div class="person reveal">
+      <div class="ava">А</div>
+      <div>
+        <h3>Алихан Ахметович Ахильгов (род. 1939)</h3>
+        <div class="role">Строитель, комсомольский деятель, благотворитель</div>
+        <p>Родился во Владикавказе, пережил депортацию 1944 года. Был отмечен грамотой ЦК ВЛКСМ, руководил управлением механизации треста «Грозтрубопроводстрой» более 20 лет, удостоен звания «Отличник Миннефтегазстроя». Более 25 лет возглавлял Фонд помощи репрессированным (позже — депортированным) народам.</p>
+      </div>
+    </div>
+    <div class="person reveal">
+      <div class="ava">К</div>
+      <div>
+        <h3>Калой Ахильгов</h3>
+        <div class="role">Адвокат</div>
+        <p>Ведёт адвокатскую практику в Москве с 2007 года, возглавляет адвокатское бюро Kaloy.ru. Участвовал в целом ряде громких судебных процессов; в июле 2026 года получил медаль «За профессионализм» Федеральной палаты адвокатов.</p>
+      </div>
+    </div>
+    <div class="person reveal">
+      <div class="ava">А</div>
+      <div>
+        <h3>Абдулхамид Хусейнович Ахильгов (род. 1980)</h3>
+        <div class="role">Футболист, тренер</div>
+        <p>Российский футболист и футбольный тренер.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-eyebrow">Путь рода</div>
+    <h2 class="sec-title reveal">Хроника</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="year">Эпоха расцвета горных аулов</div>
+        <h3>Основание Эбана</h3>
+        <p>По преданию, Эбан — сын Эги — переселился из Таргимской котловины и основал аул у реки Армхи. Он дал зарок не строить башен, пока не вырастут сыновья — и, приняв первых гостей, начал возводить родовые башни.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="year">XV–XVI века</div>
+        <h3>Аул Обан разорён</h3>
+        <p>Согласно преданию, записанному у историка З. А. Тесаева, аул был окружён и взят штурмом в годы походов алдара Дудара. Выжил лишь мальчик Циск, от которого пошла новая ветвь Обанхоевых.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="year">XIX век</div>
+        <h3>Фиксация истории</h3>
+        <p>Чах Ахриев записывает этногенеалогическое сказание о роде в труде «Ингуши»; башни Эбана становятся предметом изучения исследователей Кавказа.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="year">1944</div>
+        <h3>Депортация</h3>
+        <p>23 февраля 1944 года ингуши, включая семьи Ахильговых, были депортированы в Среднюю Азию и Казахстан. Возвращение на родину — лишь спустя 13 лет.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="year">XX–XXI века</div>
+        <h3>Новые имена</h3>
+        <p>Из рода выходят писатели, строители, спортсмены, адвокаты. 18 июля в родовом селе Эбан собирается сход тайпа Обанхой — традиция, живая по сей день.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-eyebrow">Дух рода</div>
+    <div class="divider"></div>
+    <blockquote class="big reveal">
+      «Башня стоит, пока стоит род, который её помнит»
+      <footer>— о родовой памяти горной Ингушетии</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- LIKE -->
+<section class="support" id="support">
+  <div class="container">
+    <div class="like-area" style="margin-top:0">
+      <button class="like-btn" id="likeBtn">
+        <span class="heart">&#10084;</span>
+        <span>Нравится</span>
+        <span class="like-count" id="likeCount">0</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Сайт об ингушской фамилии Ахильговых · тайп Обанхой · с. Эбан</p>
+    <p class="ing">Дала барт ца¹ болба вай</p>
+    <p style="margin-top:14px;font-size:.82rem">Материалы основаны на открытых источниках: труд Ч. Э. Ахриева «Ингуши», издание «Древности горной Ингушетии», публикации интернет-газеты «Ингушетия».</p>
+  </div>
+</footer>
+
+<script>
+  // плавное появление блоков при скролле
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+
+<script>
+(function(){
+  var btn = document.getElementById('likeBtn');
+  if(!btn) return;
+  var countEl = document.getElementById('likeCount');
+  var KEY = 'akhilgovy_like';
+  var likes = parseInt(localStorage.getItem(KEY) || '0', 10);
+  render();
+  function render(){
+    countEl.textContent = likes;
+    btn.classList.toggle('liked', likes > 0);
+    var label = likes > 0 ? 'Нравится' : 'Нравится';
+    btn.querySelectorAll('span')[1].textContent = label;
+  }
+  btn.addEventListener('click', function(){
+    likes = likes > 0 ? likes : 1;
+    localStorage.setItem(KEY, likes);
+    render();
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+    setTimeout(function(){ btn.classList.remove('pop'); }, 250);
+  });
+})();
+</script>
+</body>
+</html>
